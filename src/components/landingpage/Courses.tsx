@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, Star, Code, Bell } from "lucide-react";
+import { Clock, Users, Star, Code, ArrowRight } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function Courses() {
@@ -65,6 +66,7 @@ export default function Courses() {
             image: "https://images.pexels.com/photos/574069/pexels-photo-574069.jpeg?auto=compress&cs=tinysrgb&w=600",
             comingSoon: true,
             premium: true,
+            learnMoreLink: "/programs/sap-s4hana",
         },
         {
             id: 5,
@@ -79,6 +81,7 @@ export default function Courses() {
             image: "https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=600",
             comingSoon: true,
             premium: true,
+            learnMoreLink: "/programs/web-development",
         },
     ];
 
@@ -172,13 +175,13 @@ export default function Courses() {
                                         <span>{course.rating}</span>
                                     </div>
                                 </div>
-                                <div className="flex items-center justify-between pt-2">
-                                    {/* <div className="rounded-full text-orange-600 font-bold">
-                                        Launching Soon
-                                    </div> */}
-                                    <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full">
-                                        <Bell className="w-4 h-4 mr-2" /> Get Notified
-                                    </Button>
+                                <div className="flex items-center justify-between pt-2 gap-2">
+                                    <Link to={course.learnMoreLink || "/programs"} className="flex-1">
+                                        <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-full group/btn">
+                                            Learn More
+                                            <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
+                                        </Button>
+                                    </Link>
                                 </div>
                             </CardContent>
                         </Card>

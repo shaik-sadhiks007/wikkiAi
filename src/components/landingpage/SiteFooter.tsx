@@ -1,15 +1,16 @@
 // import { Badge } from "@/components/ui/badge";
+import { Link } from "react-router-dom";
 import { Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
 import { Code } from "lucide-react";
 
 export default function SiteFooter() {
     const quickLinks = [
-        { label: "Courses", href: "#" },
-        { label: "About Us", href: "#" },
-        { label: "Why Us", href: "#" },
-        { label: "Launch Updates", href: "#" },
-        { label: "Blog", href: "#" },
-        { label: "Careers", href: "#" },
+        { label: "Programs", href: "/programs" },
+        { label: "Placements", href: "/placements" },
+        { label: "Courses", href: "#courses" },
+        { label: "Why Us", href: "#why-us" },
+        { label: "Launch Updates", href: "#launch-updates" },
+        { label: "Contact", href: "/contact" },
     ];
 
     const upcomingCourses = [
@@ -26,11 +27,11 @@ export default function SiteFooter() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
                 <div className="grid gap-12 md:grid-cols-12">
                     <div className="md:col-span-5">
-                        <div className="flex items-center gap-3 text-white text-2xl font-bold">
+                        <Link to="/" className="flex items-center gap-3 text-white text-2xl font-bold">
                             <Code className="w-6 h-6 text-blue-600" />
                             <span>WikkiAI</span>
                             {/* <Badge className="bg-orange-500 text-white rounded-full px-3 py-1 text-xs">Launching Soon</Badge> */}
-                        </div>
+                        </Link>
                         <p className="mt-6 leading-relaxed text-slate-400 max-w-lg">
                             Building India's most comprehensive tech education platform.
                             We're on a mission to make world-class tech education accessible to every Indian student.
@@ -58,9 +59,15 @@ export default function SiteFooter() {
                         <ul className="space-y-4">
                             {quickLinks.map((link) => (
                                 <li key={link.label}>
-                                    <a href={link.href} className="hover:text-white transition">
-                                        {link.label}
-                                    </a>
+                                    {link.href.startsWith("/") ? (
+                                        <Link to={link.href} className="hover:text-white transition">
+                                            {link.label}
+                                        </Link>
+                                    ) : (
+                                        <a href={link.href} className="hover:text-white transition">
+                                            {link.label}
+                                        </a>
+                                    )}
                                 </li>
                             ))}
                         </ul>
@@ -80,7 +87,7 @@ export default function SiteFooter() {
                     <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-400">
                         <a href="#" className="hover:text-white">Privacy Policy</a>
                         <a href="#" className="hover:text-white">Terms of Service</a>
-                        <a href="mailto:support@wikkiai.com" className="hover:text-white">Contact Us</a>
+                        <Link to="/contact" className="hover:text-white">Contact Us</Link>
                         <a href="mailto:support@wikkiai.com" className="hover:text-white">Support</a>
                         <span className="text-slate-400">Email: <a href="mailto:support@wikkiai.com" className="hover:text-white">support@wikkiai.com</a></span>
                     </div>
