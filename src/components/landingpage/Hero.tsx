@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 // import { Badge } from "@/components/ui/badge";
 import { Play, Target, Calendar, Zap } from "lucide-react";
 import appImages from "@/constants/appImages";
+import WaitlistModal from "./WaitlistModal";
 
 export default function Hero() {
+  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
+
   return (
     <section className="bg-gradient-to-br from-gray-50 to-white pb-10 pt-5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,7 +33,10 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg">
+              <Button 
+                onClick={() => setIsWaitlistOpen(true)}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg"
+              >
                 Join Our Waitlist →
               </Button>
               <Button variant="outline" className="flex items-center space-x-2 px-8 py-3 text-lg">
@@ -87,6 +94,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
     </section>
   );
 }
