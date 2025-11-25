@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CheckCircle2, FileText, Rocket, Bell, Check, Clock } from "lucide-react";
+import { CheckCircle2, FileText, Rocket, Bell, Clock } from "lucide-react";
 
 export default function Journey() {
     const phases = [
@@ -98,7 +98,7 @@ export default function Journey() {
                         </CardContent>
                     </Card>
 
-                    <Card className="border-0 shadow-md bg-white/90">
+                    {/* <Card className="border-0 shadow-md bg-white/90">
                         <CardHeader className="pb-2">
                             <div className="flex items-center gap-2 text-purple-700 font-semibold">
                                 <Rocket className="w-5 h-5" />
@@ -119,7 +119,7 @@ export default function Journey() {
                                 <Button className="bg-purple-600 hover:bg-purple-700 w-full sm:w-auto">Apply for Beta</Button>
                             </div>
                         </CardContent>
-                    </Card>
+                    </Card> */}
                 </div>
             </div>
         </section>

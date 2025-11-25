@@ -3,7 +3,7 @@ import Hero from "@/components/landingpage/Hero"
 import WhyDifferent from "@/components/landingpage/WhyDifferent"
 import ReadyToJoin from "@/components/landingpage/ReadyToJoin"
 import Courses from "@/components/landingpage/Courses"
-import WaitList from "@/components/landingpage/WaitList"
+// import WaitList from "@/components/landingpage/WaitList"
 import Journey from "@/components/landingpage/Journey"
 import SiteFooter from "@/components/landingpage/SiteFooter"
 
@@ -16,7 +16,7 @@ function Home() {
             <WhyDifferent />
             <ReadyToJoin />
             <Courses />
-            <WaitList />
+            {/* <WaitList /> */}
             <Journey />
 
             <SiteFooter />

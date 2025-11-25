@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 // import { Badge } from "@/components/ui/badge";
-import { Bell, Menu, X } from "lucide-react";
+import {  Menu, X } from "lucide-react";
 import { Code } from "lucide-react";
 
 export default function SiteHeader() {
@@ -12,16 +13,18 @@ export default function SiteHeader() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
-                    <div className="flex items-center space-x-2">
+                    <Link to="/" className="flex items-center space-x-2">
                         <Code className="w-6 h-6 text-blue-600" />
                         <span className="text-xl font-bold text-gray-900">WikkiAI</span>
                         {/* <Badge variant="secondary" className="bg-orange-100 text-orange-700 text-xs px-2 py-1">
                             Launching Soon
                         </Badge> */}
-                    </div>
+                    </Link>
 
                     {/* Navigation */}
                     <nav className="hidden md:flex items-center space-x-8">
+                        <Link to="/programs" className="text-gray-600 hover:text-gray-900 font-medium">Programs</Link>
+                        <Link to="/placements" className="text-gray-600 hover:text-gray-900 font-medium">Placements</Link>
                         <a href="#courses" className="text-gray-600 hover:text-gray-900 font-medium">Courses</a>
                         <a href="#why-us" className="text-gray-600 hover:text-gray-900 font-medium">Why Us</a>
                         <a href="#launch-updates" className="text-gray-600 hover:text-gray-900 font-medium">Launch Updates</a>
@@ -29,10 +32,10 @@ export default function SiteHeader() {
 
                     {/* Right side */}
                     <div className="flex items-center space-x-4">
-                        <button className="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                        {/* <button className="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
                             <Bell className="w-5 h-5" />
                             <span className="hidden sm:inline text-sm font-medium">Get Notified</span>
-                        </button>
+                        </button> */}
                         <Button className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-white px-6">
                             Join Waitlist
                         </Button>
@@ -57,10 +60,10 @@ export default function SiteHeader() {
                     />
                     <div className="fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50 transform transition-transform duration-300 translate-x-0">
                         <div className="flex items-center justify-between px-4 h-16 border-b">
-                            <div className="flex items-center space-x-2">
+                            <Link to="/" className="flex items-center space-x-2">
                                 <Code className="w-6 h-6 text-blue-600" />
                                 <span className="text-lg font-semibold text-gray-900">WikkiAI</span>
-                            </div>
+                            </Link>
                             <button
                                 className="inline-flex items-center justify-center w-9 h-9 rounded-lg hover:bg-gray-100"
                                 aria-label="Close menu"
@@ -70,6 +73,8 @@ export default function SiteHeader() {
                             </button>
                         </div>
                         <nav className="px-4 py-4 space-y-2">
+                            <Link to="/programs" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Programs</Link>
+                            <Link to="/placements" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Placements</Link>
                             <a href="#courses" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Courses</a>
                             <a href="#why-us" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Why Us</a>
                             <a href="#launch-updates" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Launch Updates</a>
