@@ -7,9 +7,9 @@ export default function SiteFooter() {
     const quickLinks = [
         { label: "Programs", href: "/programs" },
         { label: "Placements", href: "/placements" },
-        { label: "Courses", href: "#courses" },
-        { label: "Why Us", href: "#why-us" },
-        { label: "Launch Updates", href: "#launch-updates" },
+        { label: "Courses", href: "/#courses" },
+        { label: "Why Us", href: "/#why-us" },
+        { label: "Launch Updates", href: "/#launch-updates" },
         { label: "Contact", href: "/contact" },
     ];
 

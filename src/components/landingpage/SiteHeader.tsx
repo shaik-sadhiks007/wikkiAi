@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button";
 // import { Badge } from "@/components/ui/badge";
 import {  Menu, X } from "lucide-react";
 import { Code } from "lucide-react";
+import WaitlistModal from "./WaitlistModal";
 
 export default function SiteHeader() {
     const [isOpen, setIsOpen] = useState(false);
+    const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
     const close = () => setIsOpen(false);
     return (
         <header className="w-full bg-white border-b border-gray-100 sticky top-0 z-50">
@@ -25,9 +27,9 @@ export default function SiteHeader() {
                     <nav className="hidden md:flex items-center space-x-8">
                         <Link to="/programs" className="text-gray-600 hover:text-gray-900 font-medium">Programs</Link>
                         <Link to="/placements" className="text-gray-600 hover:text-gray-900 font-medium">Placements</Link>
-                        <a href="#courses" className="text-gray-600 hover:text-gray-900 font-medium">Courses</a>
-                        <a href="#why-us" className="text-gray-600 hover:text-gray-900 font-medium">Why Us</a>
-                        <a href="#launch-updates" className="text-gray-600 hover:text-gray-900 font-medium">Launch Updates</a>
+                        <Link to="/#courses" className="text-gray-600 hover:text-gray-900 font-medium">Courses</Link>
+                        <Link to="/#why-us" className="text-gray-600 hover:text-gray-900 font-medium">Why Us</Link>
+                        <Link to="/#launch-updates" className="text-gray-600 hover:text-gray-900 font-medium">Launch Updates</Link>
                     </nav>
 
                     {/* Right side */}
@@ -36,7 +38,10 @@ export default function SiteHeader() {
                             <Bell className="w-5 h-5" />
                             <span className="hidden sm:inline text-sm font-medium">Get Notified</span>
                         </button> */}
-                        <Button className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-white px-6">
+                        <Button 
+                            onClick={() => setIsWaitlistOpen(true)}
+                            className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-white px-6"
+                        >
                             Join Waitlist
                         </Button>
                         {/* Mobile menu button */}
@@ -75,16 +80,27 @@ export default function SiteHeader() {
                         <nav className="px-4 py-4 space-y-2">
                             <Link to="/programs" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Programs</Link>
                             <Link to="/placements" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Placements</Link>
-                            <a href="#courses" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Courses</a>
-                            <a href="#why-us" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Why Us</a>
-                            <a href="#launch-updates" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Launch Updates</a>
+                            <Link to="/#courses" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Courses</Link>
+                            <Link to="/#why-us" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Why Us</Link>
+                            <Link to="/#launch-updates" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Launch Updates</Link>
                             <div className="pt-2">
-                                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">Join Waitlist</Button>
+                                <Button 
+                                    onClick={() => {
+                                        setIsWaitlistOpen(true);
+                                        close();
+                                    }}
+                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                                >
+                                    Join Waitlist
+                                </Button>
                             </div>
                         </nav>
                     </div>
                 </>
             )}
+            
+            {/* Waitlist Modal */}
+            <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
         </header>
     );
 }

@@ -96,6 +96,16 @@ export default function Courses() {
     return (
         <section id="courses" className="py-20 bg-gray-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Heading */}
+                <div className="text-center mb-12">
+                    <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+                        Our <span className="text-blue-600">Courses</span>
+                    </h2>
+                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Explore our comprehensive courses designed to help you master in-demand skills and advance your career.
+                    </p>
+                </div>
+
                 {/* Header + Filters */}
                 <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="flex items-center gap-3">

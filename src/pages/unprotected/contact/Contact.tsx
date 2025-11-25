@@ -27,14 +27,34 @@ export default function Contact() {
         e.preventDefault();
         setIsSubmitting(true);
 
-        // FormSubmit will handle the submission
-        // The form action will submit to formsubmit.co
-        setTimeout(() => {
+        try {
+            const formDataToSend = new FormData();
+            formDataToSend.append("name", formData.name);
+            formDataToSend.append("email", formData.email);
+            formDataToSend.append("phone", formData.phone);
+            formDataToSend.append("message", formData.message);
+            formDataToSend.append("_subject", "New Contact Form Submission from WikkiAI");
+            formDataToSend.append("_captcha", "false");
+            formDataToSend.append("_next", window.location.origin + "/contact?success=true");
+
+            const response = await fetch("https://formsubmit.co/ajax/support@wikkiai.com", {
+                method: "POST",
+                body: formDataToSend,
+            });
+
+            if (response.ok) {
+                setIsSubmitting(false);
+                setIsSubmitted(true);
+                setFormData({ name: "", email: "", phone: "", message: "" });
+                setTimeout(() => setIsSubmitted(false), 5000);
+            } else {
+                throw new Error("Submission failed");
+            }
+        } catch (error) {
+            console.error("Error submitting form:", error);
             setIsSubmitting(false);
-            setIsSubmitted(true);
-            setFormData({ name: "", email: "", phone: "", message: "" });
-            setTimeout(() => setIsSubmitted(false), 5000);
-        }, 1000);
+            alert("There was an error submitting your form. Please try again.");
+        }
     };
 
     return (
@@ -152,12 +172,13 @@ export default function Contact() {
 
                                         <div>
                                             <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                                                Phone Number
+                                                Phone Number *
                                             </label>
                                             <Input
                                                 id="phone"
                                                 name="phone"
                                                 type="tel"
+                                                required
                                                 value={formData.phone}
                                                 onChange={handleChange}
                                                 className="w-full"
