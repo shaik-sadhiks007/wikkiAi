@@ -1,123 +1,95 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, Star, CheckCircle2, ArrowLeft, BookOpen, Award, Briefcase } from "lucide-react";
+import { Clock, Users, Star, CheckCircle2, ArrowLeft, BookOpen, Award, Briefcase, ShoppingCart, Heart } from "lucide-react";
 import SiteHeader from "@/components/landingpage/SiteHeader";
 import SiteFooter from "@/components/landingpage/SiteFooter";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { addToCart } from "@/redux/slices/cartSlice";
+import { addToWishlist } from "@/redux/slices/wishlistSlice";
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+
+interface Course {
+    _id: string;
+    title: string;
+    description: string;
+    fullDescription?: string;
+    price: number;
+    originalPrice?: number;
+    duration: string;
+    students?: string;
+    rating?: number;
+    level: string;
+    category: string;
+    image?: string;
+    modules?: Array<{ title: string; topics: string[] }>;
+    learningOutcomes?: string[];
+    prerequisites?: string[];
+    careerPaths?: string[];
+    features?: string[];
+}
 
 export default function CourseDetail() {
     const { courseId } = useParams<{ courseId: string }>();
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const { user } = useAppSelector((state) => state.auth);
+    const [isInCart, setIsInCart] = useState(false);
+    const [isInWishlist, setIsInWishlist] = useState(false);
+    const [course, setCourse] = useState<Course | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
-    const courses: Record<string, any> = {
-        "sap-s4hana": {
-            id: 4,
-            title: "SAP S/4HANA Fundamentals",
-            description: "Master SAP S/4HANA with comprehensive training on modules, business processes, and enterprise resource planning essentials. This course is designed for professionals looking to build a career in SAP consulting and implementation.",
-            fullDescription: "Our SAP S/4HANA Fundamentals course provides you with a deep understanding of SAP's next-generation ERP system. You'll learn about core modules, business processes, and how to navigate the S/4HANA environment. This course is perfect for beginners and professionals looking to transition into SAP roles.",
-            duration: "10 weeks",
-            students: "600+",
-            rating: 4.6,
-            level: "Intermediate",
-            category: "SAP",
-            image: "https://images.pexels.com/photos/574069/pexels-photo-574069.jpeg?auto=compress&cs=tinysrgb&w=600",
-            modules: [
-                {
-                    title: "Introduction to SAP S/4HANA",
-                    topics: ["SAP S/4HANA Overview", "System Architecture", "User Interface Navigation", "Basic Configuration"],
-                },
-                {
-                    title: "Core Modules",
-                    topics: ["Financial Accounting (FI)", "Controlling (CO)", "Sales and Distribution (SD)", "Materials Management (MM)"],
-                },
-                {
-                    title: "Business Processes",
-                    topics: ["Order to Cash", "Procure to Pay", "Record to Report", "Business Process Integration"],
-                },
-                {
-                    title: "Advanced Topics",
-                    topics: ["SAP Analytics", "Fiori Apps", "Customization", "Best Practices"],
-                },
-            ],
-            learningOutcomes: [
-                "Understand SAP S/4HANA architecture and navigation",
-                "Master core SAP modules and their integration",
-                "Implement end-to-end business processes",
-                "Configure and customize SAP systems",
-                "Prepare for SAP certification exams",
-            ],
-            prerequisites: [
-                "Basic understanding of business processes",
-                "Familiarity with enterprise software concepts",
-                "No prior SAP experience required",
-            ],
-            careerPaths: [
-                "SAP Consultant",
-                "SAP Functional Analyst",
-                "SAP Business Analyst",
-                "ERP Implementation Specialist",
-            ],
-        },
-        "web-development": {
-            id: 5,
-            title: "Web Development Essentials",
-            description: "Learn HTML, CSS, and JavaScript fundamentals to build modern, responsive websites. Perfect for beginners starting their journey in web development.",
-            fullDescription: "This comprehensive web development course covers everything you need to know to build beautiful, responsive websites from scratch. You'll start with HTML structure, move to CSS styling, and then dive into JavaScript to add interactivity. By the end, you'll have built multiple projects and have a portfolio ready to showcase.",
-            duration: "8 weeks",
-            students: "1k+",
-            rating: 4.7,
-            level: "Beginner",
-            category: "Web Development",
-            image: "https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=600",
-            modules: [
-                {
-                    title: "HTML Fundamentals",
-                    topics: ["HTML5 Structure", "Semantic Elements", "Forms and Inputs", "Media Elements"],
-                },
-                {
-                    title: "CSS Styling",
-                    topics: ["CSS Basics", "Flexbox and Grid", "Responsive Design", "CSS Animations"],
-                },
-                {
-                    title: "JavaScript Basics",
-                    topics: ["Variables and Data Types", "Functions and Control Flow", "DOM Manipulation", "Event Handling"],
-                },
-                {
-                    title: "Modern JavaScript",
-                    topics: ["ES6+ Features", "Async/Await", "Fetch API", "Project Building"],
-                },
-            ],
-            learningOutcomes: [
-                "Build responsive websites using HTML5 and CSS3",
-                "Write clean, maintainable JavaScript code",
-                "Implement interactive features and animations",
-                "Create a professional portfolio website",
-                "Understand modern web development practices",
-            ],
-            prerequisites: [
-                "Basic computer skills",
-                "No prior programming experience required",
-                "Willingness to learn and practice",
-            ],
-            careerPaths: [
-                "Frontend Developer",
-                "Web Developer",
-                "UI/UX Developer",
-                "Full Stack Developer (with further training)",
-            ],
-        },
-    };
+    useEffect(() => {
+        const fetchCourse = async () => {
+            if (!courseId) {
+                setError("No course ID provided");
+                setIsLoading(false);
+                return;
+            }
 
-    const course = courses[courseId || ""];
+            try {
+                setIsLoading(true);
+                const response = await axios.get(`${API_BASE_URL}/api/courses/${courseId}`);
+                setCourse(response.data.course);
+            } catch (err: any) {
+                console.error("Failed to fetch course:", err);
+                setError(err.response?.data?.message || "Failed to load course");
+            } finally {
+                setIsLoading(false);
+            }
+        };
 
-    if (!course) {
+        fetchCourse();
+    }, [courseId]);
+
+    if (isLoading) {
+        return (
+            <main>
+                <SiteHeader />
+                <section className="py-20 bg-gray-50 min-h-screen">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                        <p className="text-gray-600">Loading course details...</p>
+                    </div>
+                </section>
+                <SiteFooter />
+            </main>
+        );
+    }
+
+    if (error || !course) {
         return (
             <main>
                 <SiteHeader />
                 <section className="py-20 bg-gray-50 min-h-screen">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                         <h1 className="text-4xl font-bold text-gray-900 mb-4">Course Not Found</h1>
-                        <p className="text-gray-600 mb-8">The course you're looking for doesn't exist.</p>
+                        <p className="text-gray-600 mb-8">{error || "The course you're looking for doesn't exist."}</p>
                         <Link to="/programs">
                             <Button className="bg-blue-600 hover:bg-blue-700">
                                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -182,73 +154,79 @@ export default function CourseDetail() {
                             </Card>
 
                             {/* Course Modules */}
-                            <Card className="border-0 shadow-lg">
-                                <CardHeader>
-                                    <CardTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                                        <BookOpen className="w-6 h-6 text-blue-600" />
-                                        Course Curriculum
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="space-y-6">
-                                        {course.modules.map((module: any, index: number) => (
-                                            <div key={index} className="border-l-4 border-blue-600 pl-4">
-                                                <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                                                    Module {index + 1}: {module.title}
-                                                </h3>
-                                                <ul className="space-y-2">
-                                                    {module.topics.map((topic: string, topicIndex: number) => (
-                                                        <li key={topicIndex} className="flex items-center gap-2 text-gray-600">
-                                                            <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
-                                                            <span>{topic}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                            {course.modules && course.modules.length > 0 && (
+                                <Card className="border-0 shadow-lg">
+                                    <CardHeader>
+                                        <CardTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                                            <BookOpen className="w-6 h-6 text-blue-600" />
+                                            Course Curriculum
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="space-y-6">
+                                            {course.modules.map((module, index) => (
+                                                <div key={index} className="border-l-4 border-blue-600 pl-4">
+                                                    <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                                                        Module {index + 1}: {module.title}
+                                                    </h3>
+                                                    <ul className="space-y-2">
+                                                        {module.topics.map((topic, topicIndex) => (
+                                                            <li key={topicIndex} className="flex items-center gap-2 text-gray-600">
+                                                                <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
+                                                                <span>{topic}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            )}
 
                             {/* Learning Outcomes */}
-                            <Card className="border-0 shadow-lg">
-                                <CardHeader>
-                                    <CardTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                                        <Award className="w-6 h-6 text-blue-600" />
-                                        What You'll Learn
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <ul className="space-y-3">
-                                        {course.learningOutcomes.map((outcome: string, index: number) => (
-                                            <li key={index} className="flex items-start gap-3">
-                                                <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                                                <span className="text-gray-700">{outcome}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </CardContent>
-                            </Card>
+                            {course.learningOutcomes && course.learningOutcomes.length > 0 && (
+                                <Card className="border-0 shadow-lg">
+                                    <CardHeader>
+                                        <CardTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                                            <Award className="w-6 h-6 text-blue-600" />
+                                            What You'll Learn
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <ul className="space-y-3">
+                                            {course.learningOutcomes.map((outcome, index) => (
+                                                <li key={index} className="flex items-start gap-3">
+                                                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                                                    <span className="text-gray-700">{outcome}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </CardContent>
+                                </Card>
+                            )}
 
                             {/* Career Paths */}
-                            <Card className="border-0 shadow-lg">
-                                <CardHeader>
-                                    <CardTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                                        <Briefcase className="w-6 h-6 text-blue-600" />
-                                        Career Opportunities
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="grid sm:grid-cols-2 gap-4">
-                                        {course.careerPaths.map((path: string, index: number) => (
-                                            <div key={index} className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
-                                                <Briefcase className="w-5 h-5 text-blue-600" />
-                                                <span className="text-gray-700 font-medium">{path}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                            {course.careerPaths && course.careerPaths.length > 0 && (
+                                <Card className="border-0 shadow-lg">
+                                    <CardHeader>
+                                        <CardTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                                            <Briefcase className="w-6 h-6 text-blue-600" />
+                                            Career Opportunities
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="grid sm:grid-cols-2 gap-4">
+                                            {course.careerPaths.map((path, index) => (
+                                                <div key={index} className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
+                                                    <Briefcase className="w-5 h-5 text-blue-600" />
+                                                    <span className="text-gray-700 font-medium">{path}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            )}
                         </div>
 
                         {/* Sidebar */}
@@ -261,21 +239,63 @@ export default function CourseDetail() {
                                     <div>
                                         <h3 className="font-semibold text-gray-900 mb-3">Prerequisites</h3>
                                         <ul className="space-y-2">
-                                            {course.prerequisites.map((prereq: string, index: number) => (
-                                                <li key={index} className="flex items-start gap-2 text-sm text-gray-600">
-                                                    <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                                                    <span>{prereq}</span>
-                                                </li>
-                                            ))}
+                                            {course.prerequisites && course.prerequisites.length > 0 ? (
+                                                course.prerequisites.map((prereq, index) => (
+                                                    <li key={index} className="flex items-start gap-2 text-sm text-gray-600">
+                                                        <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                                                        <span>{prereq}</span>
+                                                    </li>
+                                                ))
+                                            ) : (
+                                                <li className="text-sm text-gray-600">No specific prerequisites</li>
+                                            )}
                                         </ul>
                                     </div>
 
                                     <div className="pt-4 border-t border-gray-200">
-                                        <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg">
-                                            Enroll Now
+                                        <div className="mb-4">
+                                            <div className="flex items-center gap-3 mb-2">
+                                                <span className="text-3xl font-bold text-gray-900">₹{course.price}</span>
+                                                {course.originalPrice && (
+                                                    <span className="text-lg text-gray-500 line-through">₹{course.originalPrice}</span>
+                                                )}
+                                            </div>
+                                            {course.originalPrice && (
+                                                <p className="text-sm text-green-600 font-medium">
+                                                    Save ₹{course.originalPrice - course.price}
+                                                </p>
+                                            )}
+                                        </div>
+                                        <Button
+                                            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg"
+                                            onClick={() => {
+                                                if (!user) {
+                                                    navigate("/login");
+                                                    return;
+                                                }
+                                                dispatch(addToCart(course._id));
+                                                setIsInCart(true);
+                                            }}
+                                            disabled={isInCart}
+                                        >
+                                            <ShoppingCart className="w-5 h-5 mr-2" />
+                                            {isInCart ? "Added to Cart" : "Add to Cart"}
                                         </Button>
-                                        <Button variant="outline" className="w-full mt-3">
-                                            Add to Wishlist
+                                        <Button
+                                            variant="outline"
+                                            className="w-full mt-3"
+                                            onClick={() => {
+                                                if (!user) {
+                                                    navigate("/login");
+                                                    return;
+                                                }
+                                                dispatch(addToWishlist(course._id));
+                                                setIsInWishlist(true);
+                                            }}
+                                            disabled={isInWishlist}
+                                        >
+                                            <Heart className={`w-5 h-5 mr-2 ${isInWishlist ? "fill-red-500 text-red-500" : ""}`} />
+                                            {isInWishlist ? "In Wishlist" : "Add to Wishlist"}
                                         </Button>
                                     </div>
 
