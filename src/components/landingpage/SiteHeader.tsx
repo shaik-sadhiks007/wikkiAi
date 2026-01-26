@@ -1,15 +1,41 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 // import { Badge } from "@/components/ui/badge";
-import {  Menu, X } from "lucide-react";
-import { Code } from "lucide-react";
+import { Menu, X, LogOut, ShoppingCart, Heart, Code, Package } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { logout, fetchProfile } from "@/redux/slices/authSlice";
+import { fetchCart } from "@/redux/slices/cartSlice";
+import { fetchWishlist } from "@/redux/slices/wishlistSlice";
 
 export default function SiteHeader() {
     const [isOpen, setIsOpen] = useState(false);
     const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
+    const [showUserMenu, setShowUserMenu] = useState(false);
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const { user, token } = useAppSelector((state) => state.auth);
+    const { cart } = useAppSelector((state) => state.cart);
+    const { wishlist } = useAppSelector((state) => state.wishlist);
+
     const close = () => setIsOpen(false);
+
+    useEffect(() => {
+        if (token && !user) {
+            dispatch(fetchProfile());
+        }
+        if (user) {
+            dispatch(fetchCart());
+            dispatch(fetchWishlist());
+        }
+    }, [token, user, dispatch]);
+
+    const handleLogout = () => {
+        dispatch(logout());
+        setShowUserMenu(false);
+        navigate("/");
+    };
     return (
         <header className="w-full bg-white border-b border-gray-100 sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,16 +60,80 @@ export default function SiteHeader() {
 
                     {/* Right side */}
                     <div className="flex items-center space-x-4">
-                        {/* <button className="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
-                            <Bell className="w-5 h-5" />
-                            <span className="hidden sm:inline text-sm font-medium">Get Notified</span>
-                        </button> */}
-                        <Button 
-                            onClick={() => setIsWaitlistOpen(true)}
-                            className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-white px-6"
-                        >
-                            Join Waitlist
-                        </Button>
+                        {user && (
+                            <>
+                                <Link to="/cart" className="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <ShoppingCart className="w-5 h-5 text-gray-700" />
+                                    {cart && cart.items.length > 0 && (
+                                        <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                                            {cart.items.length}
+                                        </span>
+                                    )}
+                                </Link>
+                                <Link to="/wishlist" className="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <Heart className="w-5 h-5 text-gray-700" />
+                                    {wishlist && wishlist.courses.length > 0 && (
+                                        <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                                            {wishlist.courses.length}
+                                        </span>
+                                    )}
+                                </Link>
+                            </>
+                        )}
+                        {user ? (
+                            <div className="relative">
+                                <button
+                                    onClick={() => setShowUserMenu(!showUserMenu)}
+                                    className="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+                                >
+                                    <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-medium">
+                                        {user.name.charAt(0).toUpperCase()}
+                                    </div>
+                                    <span className="hidden sm:inline text-sm font-medium text-gray-700">
+                                        {user.name.split(" ")[0]}
+                                    </span>
+                                </button>
+                                {showUserMenu && (
+                                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                                        <div className="px-4 py-2 border-b border-gray-100">
+                                            <p className="text-sm font-medium text-gray-900">{user.name}</p>
+                                            <p className="text-xs text-gray-500">{user.email}</p>
+                                        </div>
+                                        <Link
+                                            to="/orders"
+                                            onClick={() => setShowUserMenu(false)}
+                                            className="w-full flex items-center space-x-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                                        >
+                                            <Package className="w-4 h-4" />
+                                            <span>My Orders</span>
+                                        </Link>
+                                        <button
+                                            onClick={handleLogout}
+                                            className="w-full flex items-center space-x-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                                        >
+                                            <LogOut className="w-4 h-4" />
+                                            <span>Logout</span>
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            <>
+                                <Button
+                                    onClick={() => navigate("/login")}
+                                    variant="outline"
+                                    className="hidden sm:inline-flex text-gray-700 border-gray-300 hover:bg-gray-50"
+                                >
+                                    Login
+                                </Button>
+                                <Button
+                                    onClick={() => setIsWaitlistOpen(true)}
+                                    className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-white px-6"
+                                >
+                                    Join Waitlist
+                                </Button>
+                            </>
+                        )}
                         {/* Mobile menu button */}
                         <button
                             className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -83,24 +173,57 @@ export default function SiteHeader() {
                             <Link to="/#courses" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Courses</Link>
                             <Link to="/#why-us" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Why Us</Link>
                             <Link to="/#launch-updates" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Launch Updates</Link>
-                            <div className="pt-2">
-                                <Button 
-                                    onClick={() => {
-                                        setIsWaitlistOpen(true);
-                                        close();
-                                    }}
-                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                                >
-                                    Join Waitlist
-                                </Button>
+                            <div className="pt-2 space-y-2">
+                                {user ? (
+                                    <Button
+                                        onClick={() => {
+                                            handleLogout();
+                                            close();
+                                        }}
+                                        variant="outline"
+                                        className="w-full text-gray-700 border-gray-300"
+                                    >
+                                        Logout
+                                    </Button>
+                                ) : (
+                                    <>
+                                        <Button
+                                            onClick={() => {
+                                                navigate("/login");
+                                                close();
+                                            }}
+                                            variant="outline"
+                                            className="w-full text-gray-700 border-gray-300"
+                                        >
+                                            Login
+                                        </Button>
+                                        <Button
+                                            onClick={() => {
+                                                setIsWaitlistOpen(true);
+                                                close();
+                                            }}
+                                            className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                                        >
+                                            Join Waitlist
+                                        </Button>
+                                    </>
+                                )}
                             </div>
                         </nav>
                     </div>
                 </>
             )}
-            
+
             {/* Waitlist Modal */}
             <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
+
+            {/* Click outside to close user menu */}
+            {showUserMenu && (
+                <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setShowUserMenu(false)}
+                />
+            )}
         </header>
     );
 }

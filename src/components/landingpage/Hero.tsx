@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Play, Target, Calendar, Zap } from "lucide-react";
 import appImages from "@/constants/appImages";
 import WaitlistModal from "./WaitlistModal";
+import visionVideo from "@/assets/videos/vision.mp4";
 
 export default function Hero() {
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
@@ -39,10 +40,12 @@ export default function Hero() {
               >
                 Join Our Waitlist →
               </Button>
-              <Button variant="outline" className="flex items-center space-x-2 px-8 py-3 text-lg">
+              <a href={visionVideo} target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" className="flex items-center space-x  -2 px-8 py-3 text-lg">
                 <Play className="w-5 h-5" />
                 <span>Watch Our Vision</span>
               </Button>
+              </a>
             </div>
 
             {/* Stats */}
