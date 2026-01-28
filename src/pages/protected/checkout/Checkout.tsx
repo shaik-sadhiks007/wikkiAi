@@ -114,7 +114,7 @@ export default function Checkout() {
 
       const razorpay = new window.Razorpay(options)
       razorpay.open()
-      razorpay.on("payment.failed", function (response: any) {
+      razorpay.on("payment.failed", function () {
         alert("Payment failed. Please try again.")
         setLoading(false)
       })
