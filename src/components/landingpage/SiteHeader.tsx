@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 // import { Badge } from "@/components/ui/badge";
 import { Menu, X, LogOut, ShoppingCart, Heart, Code, Package } from "lucide-react";
-import WaitlistModal from "./WaitlistModal";
+// import WaitlistModal from "./WaitlistModal";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { logout, fetchProfile } from "@/redux/slices/authSlice";
 import { fetchCart } from "@/redux/slices/cartSlice";
@@ -11,7 +11,7 @@ import { fetchWishlist } from "@/redux/slices/wishlistSlice";
 
 export default function SiteHeader() {
     const [isOpen, setIsOpen] = useState(false);
-    const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
+    // const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
     const [showUserMenu, setShowUserMenu] = useState(false);
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
@@ -55,7 +55,7 @@ export default function SiteHeader() {
                         <Link to="/placements" className="text-gray-600 hover:text-gray-900 font-medium">Placements</Link>
                         <Link to="/#courses" className="text-gray-600 hover:text-gray-900 font-medium">Courses</Link>
                         <Link to="/#why-us" className="text-gray-600 hover:text-gray-900 font-medium">Why Us</Link>
-                        <Link to="/#launch-updates" className="text-gray-600 hover:text-gray-900 font-medium">Launch Updates</Link>
+                        <Link to="/#launch-updates" className="text-gray-600 hover:text-gray-900 font-medium">Our Story</Link>
                     </nav>
 
                     {/* Right side */}
@@ -126,12 +126,12 @@ export default function SiteHeader() {
                                 >
                                     Login
                                 </Button>
-                                <Button
+                                {/* <Button
                                     onClick={() => setIsWaitlistOpen(true)}
                                     className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-white px-6"
                                 >
                                     Join Waitlist
-                                </Button>
+                                </Button> */}
                             </>
                         )}
                         {/* Mobile menu button */}
@@ -172,7 +172,7 @@ export default function SiteHeader() {
                             <Link to="/placements" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Placements</Link>
                             <Link to="/#courses" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Courses</Link>
                             <Link to="/#why-us" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Why Us</Link>
-                            <Link to="/#launch-updates" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Launch Updates</Link>
+                            <Link to="/#launch-updates" onClick={close} className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-gray-100">Our Story</Link>
                             <div className="pt-2 space-y-2">
                                 {user ? (
                                     <Button
@@ -197,7 +197,7 @@ export default function SiteHeader() {
                                         >
                                             Login
                                         </Button>
-                                        <Button
+                                        {/* <Button
                                             onClick={() => {
                                                 setIsWaitlistOpen(true);
                                                 close();
@@ -205,7 +205,7 @@ export default function SiteHeader() {
                                             className="w-full bg-blue-600 hover:bg-blue-700 text-white"
                                         >
                                             Join Waitlist
-                                        </Button>
+                                        </Button> */}
                                     </>
                                 )}
                             </div>
@@ -215,7 +215,7 @@ export default function SiteHeader() {
             )}
 
             {/* Waitlist Modal */}
-            <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
+            {/* <WaitlistModal isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} /> */}
 
             {/* Click outside to close user menu */}
             {showUserMenu && (

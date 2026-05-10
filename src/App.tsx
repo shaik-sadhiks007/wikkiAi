@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom"
+import { usePreloader } from "./hooks/usePreloader"
 import Home from "./pages/unprotected/home/Home"
 import Contact from "./pages/unprotected/contact/Contact"
 import Programs from "./pages/unprotected/programs/Programs"
@@ -15,6 +16,7 @@ import Orders from "./pages/protected/orders/Orders"
 import Profile from "./pages/protected/profile/Profile"
 
 function App() {
+  usePreloader();
   return (
     <main>
       <ScrollToTop />

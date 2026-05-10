@@ -5,8 +5,79 @@
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>wikkiAI</title>
+    <style>
+      /* ── Preloader: visible before React hydrates ── */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #0c1025 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      #preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .pre-logo {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, #60a5fa, #22d3ee, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .pre-ring {
+        width: 48px;
+        height: 48px;
+        border: 3px solid rgba(96, 165, 250, 0.25);
+        border-top-color: #60a5fa;
+        border-radius: 50%;
+        animation: pre-spin 0.85s linear infinite;
+      }
+      .pre-dots {
+        display: flex;
+        gap: 8px;
+      }
+      .pre-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3b82f6;
+        animation: pre-pulse 1.4s ease-in-out infinite;
+      }
+      .pre-dot:nth-child(2) { animation-delay: 0.2s; background: #22d3ee; }
+      .pre-dot:nth-child(3) { animation-delay: 0.4s; background: #8b5cf6; }
+      @keyframes pre-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pre-pulse {
+        0%, 100% { transform: scale(0.7); opacity: 0.4; }
+        50% { transform: scale(1.2); opacity: 1; }
+      }
+      /* Prevent layout flash before React renders */
+      body { margin: 0; background: #020617; }
+      #root { min-height: 100vh; }
+    </style>
   </head>
   <body>
+    <!-- Native preloader: renders instantly, hidden once React mounts -->
+    <div id="preloader">
+      <div class="pre-logo">wikkiAI</div>
+      <div class="pre-ring"></div>
+      <div class="pre-dots">
+        <div class="pre-dot"></div>
+        <div class="pre-dot"></div>
+        <div class="pre-dot"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
