@@ -54,7 +54,7 @@ export default function CourseDetail() {
 
             try {
                 setIsLoading(true);
-                const response = await axios.get(`${API_BASE_URL}/api/courses/${courseId}`);
+                const response = await axios.get(`${API_BASE_URL}/courses/${courseId}`);
                 setCourse(response.data.course);
             } catch (err: any) {
                 console.error("Failed to fetch course:", err);

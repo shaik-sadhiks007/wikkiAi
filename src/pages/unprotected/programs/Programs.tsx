@@ -45,7 +45,7 @@ export default function Programs() {
     const fetchCourses = async () => {
         try {
             setIsLoading(true);
-            const response = await axios.get(`${API_BASE_URL}/api/courses`);
+            const response = await axios.get(`${API_BASE_URL}/courses`);
             setCourses(response.data.courses || []);
         } catch (error) {
             console.error("Failed to fetch courses:", error);
