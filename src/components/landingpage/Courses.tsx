@@ -26,6 +26,8 @@ interface Course {
     level: "Beginner" | "Intermediate" | "Advanced";
     category: string;
     image?: string;
+    price?: number;
+    originalPrice?: number;
 }
 
 const containerVariants = {
@@ -322,13 +324,23 @@ export default function Courses() {
                                                     </div>
                                                 </div>
                                                 {/* Price */}
-                                                <div className="flex items-center gap-2">
-                                                    <span className="text-2xl font-bold text-blue-600">₹9,999</span>
-                                                    <span className="text-sm text-gray-400 line-through">₹19,999</span>
-                                                    <Badge className="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full ml-auto">
-                                                        50% OFF
-                                                    </Badge>
-                                                </div>
+                                                {course.price !== undefined && (
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="text-2xl font-bold text-blue-600">
+                                                            ₹{course.price.toLocaleString("en-IN")}
+                                                        </span>
+                                                        {course.originalPrice && course.originalPrice > course.price && (
+                                                            <>
+                                                                <span className="text-sm text-gray-400 line-through">
+                                                                    ₹{course.originalPrice.toLocaleString("en-IN")}
+                                                                </span>
+                                                                <Badge className="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full ml-auto">
+                                                                    {Math.round((1 - course.price / course.originalPrice) * 100)}% OFF
+                                                                </Badge>
+                                                            </>
+                                                        )}
+                                                    </div>
+                                                )}
                                                 <div className="flex items-center gap-2 pt-2">
                                                     <motion.div
                                                         className="flex-1"
